@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>스마트공장 수준확인 심사원 모의시험</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 시작 화면 -->
+  <main id="startScreen" class="screen start-screen">
+    <div class="card">
+      <p class="eyebrow">스마트공장 수준확인 심사원</p>
+      <h1>모의시험</h1>
+      <ul class="start-info">
+        <li>전체 220문제 중 25문제를 무작위로 출제합니다.</li>
+        <li>18문제 이상 맞히면 pass, 17문제 이하면 fail입니다.</li>
+        <li>기록은 이 기기의 이 브라우저에만 저장됩니다.</li>
+      </ul>
+      <p id="startError" class="error-text" role="alert" hidden></p>
+      <div class="start-actions">
+        <button type="button" id="startBtn" class="btn btn-primary btn-large">모의고사 시작</button>
+        <button type="button" id="startRecordsBtn" class="btn btn-outline btn-large">기록 보기</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 시험 화면 -->
+  <div id="examScreen" class="screen exam-screen" hidden>
+    <header class="topbar">
+      <div class="topbar-row">
+        <p class="progress-text" aria-live="polite"><span class="sr-only">현재 문제 </span><span id="progressText">1 / 25</span></p>
+        <div class="topbar-actions">
+          <button type="button" id="checkBtn" class="btn btn-outline">답 확인</button>
+          <button type="button" id="nextBtn" class="btn btn-primary">Next</button>
+          <button type="button" id="endBtn" class="btn btn-ghost">모의종료</button>
+        </div>
+      </div>
+      <div id="progressTrack" class="progress-track" role="progressbar" aria-label="진행률"
+           aria-valuemin="1" aria-valuemax="25" aria-valuenow="1">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+    </header>
+
+    <main class="exam-body">
+      <section id="questionPane" class="pane question-pane" aria-label="문제 영역">
+        <p id="questionMeta" class="question-meta"></p>
+        <h2 id="questionText" class="question-text" tabindex="-1"></h2>
+        <div id="questionBody"></div>
+      </section>
+      <section id="feedbackPane" class="pane feedback-pane" aria-label="답 확인 영역">
+        <div id="feedback" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 기록 화면 -->
+  <main id="recordsScreen" class="screen records-screen" hidden>
+    <div class="card card-wide">
+      <h1 id="recordsTitle" tabindex="-1">모의고사 기록</h1>
+      <p id="recordsNotice" class="notice-text" role="status" hidden></p>
+      <p id="recordsEmpty" class="empty-text">아직 저장된 기록이 없습니다.</p>
+      <div class="table-wrap">
+        <table id="recordsTable" class="records-table" hidden>
+          <thead>
+            <tr>
+              <th scope="col">날짜</th>
+              <th scope="col">회차</th>
+              <th scope="col">맞춘 개수</th>
+              <th scope="col">결과</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+      <div class="start-actions">
+        <button type="button" id="newExamBtn" class="btn btn-primary btn-large">새 모의고사 시작</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 가운데 알림창 -->
+  <dialog id="dialog" class="dialog" aria-labelledby="dialogTitle" aria-describedby="dialogMessage">
+    <h2 id="dialogTitle" class="dialog-title">알림</h2>
+    <div id="dialogMessage" class="dialog-message"></div>
+    <div class="dialog-actions">
+      <button type="button" id="dialogCancel" class="btn btn-outline" hidden>취소</button>
+      <button type="button" id="dialogConfirm" class="btn btn-primary">확인</button>
+    </div>
+  </dialog>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

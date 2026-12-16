@@ -1,0 +1,534 @@
+/* 스마트공장 수준확인 심사원 모의시험 — 흰 배경 + 파랑 포인트 */
+
+:root {
+  --blue: #1f5fd6;
+  --blue-dark: #174bb0;
+  --blue-soft: #eaf1fd;
+  --text: #1c2430;
+  --muted: #5b6676;
+  --line: #dde3ea;
+  --bg: #ffffff;
+  --bg-sub: #f5f7fa;
+  --pass: #137a4b;
+  --pass-soft: #e5f5ec;
+  --fail: #c0392b;
+  --fail-soft: #fdecea;
+  --radius: 10px;
+  --tap: 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "맑은 고딕",
+    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 버튼 ---------- */
+
+.btn {
+  min-height: var(--tap);
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.btn:focus-visible {
+  outline: 3px solid rgba(31, 95, 214, 0.45);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--blue-dark);
+}
+
+.btn-outline {
+  background: #fff;
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--blue-soft);
+}
+
+.btn-ghost {
+  background: var(--bg-sub);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: #eceff3;
+}
+
+.btn-large {
+  min-height: 50px;
+  font-size: 16px;
+  width: 100%;
+}
+
+/* ---------- 시작 / 기록 화면 ---------- */
+
+.start-screen,
+.records-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: var(--bg-sub);
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px 22px;
+  box-shadow: 0 4px 18px rgba(20, 40, 80, 0.06);
+}
+
+.card-wide {
+  max-width: 640px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.card h1 {
+  font-size: 26px;
+  margin: 4px 0 16px;
+}
+
+.start-info {
+  margin: 0 0 20px;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.start-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.error-text {
+  color: var(--fail);
+  background: var(--fail-soft);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.notice-text {
+  color: #7a5200;
+  background: #fff6e0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.empty-text {
+  color: var(--muted);
+  padding: 16px 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.records-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.records-table th,
+.records-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.records-table th {
+  background: var(--bg-sub);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 48px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.badge.pass {
+  color: var(--pass);
+  background: var(--pass-soft);
+}
+
+.badge.fail {
+  color: var(--fail);
+  background: var(--fail-soft);
+}
+
+/* ---------- 시험 화면: 상단 바 + 문제 2/3 + 답 확인 1/3 ---------- */
+
+.exam-screen {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+.topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.progress-text {
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--blue);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.progress-track {
+  height: 4px;
+  background: var(--blue-soft);
+}
+
+.progress-bar {
+  height: 100%;
+  width: 4%;
+  background: var(--blue);
+  transition: width 0.2s ease;
+}
+
+.exam-body {
+  display: grid;
+  grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.pane {
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 16px;
+}
+
+.question-pane {
+  background: #fff;
+}
+
+.feedback-pane {
+  background: var(--bg-sub);
+  border-top: 2px solid var(--blue-soft);
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0));
+}
+
+.question-meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.question-text {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+.options {
+  display: grid;
+  gap: 8px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: var(--tap);
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  background: #fff;
+}
+
+.option:hover {
+  border-color: var(--blue);
+}
+
+.option:has(input:checked) {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.option:has(input:focus-visible) {
+  outline: 3px solid rgba(31, 95, 214, 0.45);
+  outline-offset: 1px;
+}
+
+.option:has(input:disabled) {
+  cursor: default;
+}
+
+.option input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--blue);
+}
+
+.option-mark {
+  flex: 0 0 auto;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.option-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.short-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.short-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 16px; /* iOS 확대 방지 */
+}
+
+.short-input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(31, 95, 214, 0.2);
+}
+
+.feedback-hint {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.feedback-answer {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.feedback-answer strong,
+.feedback-explanation strong {
+  color: var(--blue);
+  margin-right: 4px;
+}
+
+.feedback-explanation {
+  font-size: 15px;
+  color: var(--text);
+}
+
+/* ---------- 알림창 ---------- */
+
+.dialog {
+  width: min(360px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px 20px 18px;
+  border: none;
+  border-radius: 14px;
+  color: var(--text);
+  box-shadow: 0 12px 40px rgba(20, 40, 80, 0.25);
+  /* 브라우저 기본 중앙 배치를 명시 */
+  margin: auto;
+  position: fixed;
+  inset: 0;
+}
+
+.dialog::backdrop {
+  background: rgba(15, 25, 40, 0.45);
+}
+
+.dialog-title {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.dialog-message p {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.dialog-message .result {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.dialog-message .result.pass {
+  color: var(--pass);
+}
+
+.dialog-message .result.fail {
+  color: var(--fail);
+}
+
+.dialog-message .dialog-note {
+  font-size: 13px;
+  color: #7a5200;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.dialog-actions .btn {
+  min-width: 88px;
+}
+
+/* ---------- 좁은 화면(360px 전후) ---------- */
+
+@media (max-width: 400px) {
+  .topbar-row {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .progress-text {
+    font-size: 15px;
+  }
+
+  .topbar-actions {
+    gap: 4px;
+  }
+
+  .topbar-actions .btn {
+    padding: 0 9px;
+    font-size: 14px;
+  }
+
+  .pane {
+    padding: 14px 12px;
+  }
+
+  .question-text {
+    font-size: 17px;
+  }
+}
+
+/* 320px 등 더 좁은 화면에서는 버튼 줄을 아래로 내려 잘림을 막는다 */
+@media (max-width: 339px) {
+  .topbar-row {
+    flex-wrap: wrap;
+  }
+
+  .topbar-actions {
+    width: 100%;
+  }
+
+  .topbar-actions .btn {
+    flex: 1 1 0;
+  }
+}

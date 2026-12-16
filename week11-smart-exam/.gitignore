@@ -1,0 +1,31 @@
+# 원문 추출 텍스트와 교안 (개인 자료)
+source-private/
+
+# 원본 PDF
+*.pdf
+
+# 개인 연습 로그·메모
+logs/
+*.log
+practice-log*.md
+personal-notes*.md
+captures/
+# 개인용 루트 캡처만 제외; docs/screenshots/는 실제 제출 증빙
+/screenshots/
+
+# 임시 파일
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 편집기·도구
+.vscode/
+.idea/
+node_modules/
+deploy/
